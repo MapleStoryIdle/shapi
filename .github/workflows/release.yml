@@ -48,8 +48,13 @@ jobs:
               name: Verify independent snapshot and versions
               working-directory: source
               run: |
-                  [[ -z "$(git cat-file -p HEAD | sed '/^$/q' | grep '^parent ' || true)" ]]
-                  [[ "$TAG" == "full-v$(jq -er .version cli/package.json)-r$(jq -er .version cli/runner-version.json)" ]]
+                  parents=$(git cat-file -p HEAD | sed -n '/^$/q; /^parent /p')
+                  cli_version=$(jq -er .version cli/package.json)
+                  runner_version=$(jq -er .version cli/runner-version.json)
+                  if [[ -n "$parents" || "$TAG" != "full-v$cli_version-r$runner_version" ]]; then
+                      echo "Expected an independent source snapshot matching both versions."
+                      exit 1
+                  fi
                   echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
                   rm -rf .git
             - name: Check source before running build scripts
@@ -138,7 +143,11 @@ jobs:
                   SHA: ${{ needs.build.outputs.sha }}
               working-directory: packages
               run: |
-                  [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" == "$SHA" ]]
+                  current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)
+                  if [[ -z "$SHA" || "$current" != "$SHA" ]]; then
+                      echo "Source tag changed. Refusing to create draft."
+                      exit 1
+                  fi
                   releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
                   if grep -Fxq "$TAG" <<< "$releases"; then
                       echo "Release already exists. No changes made."
