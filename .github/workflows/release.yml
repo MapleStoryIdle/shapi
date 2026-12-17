@@ -1,26 +1,22 @@
 name: Build SHAPI full packages
-run-name: Full packages · ${{ inputs.tag }} · ${{ inputs.mode }}
+run-name: Full packages · ${{ inputs.tag || 'latest full tag' }} · ${{ inputs.mode }}
 
 on:
     workflow_dispatch:
         inputs:
             tag:
-                description: 'Public source tag (full-vX.Y.Z-rA.B.C)'
+                description: '公开源码标签（留空选最高版本，或填 full-vX.Y.Z-rA.B.C）'
                 type: string
-                required: true
+                required: false
             mode:
-                description: 'Test only, or create a new unpublished draft'
+                description: 'test 仅测试 · draft 创建草稿 · release 验证后正式发布'
                 type: choice
-                options: [test, draft]
+                options: [test, draft, release]
                 default: test
                 required: true
 
 permissions:
     contents: read
-
-concurrency:
-    group: full-packages-${{ inputs.tag }}
-    cancel-in-progress: false
 
 jobs:
     build:
@@ -28,12 +24,33 @@ jobs:
         runs-on: ubuntu-24.04
         timeout-minutes: 35
         outputs:
-            sha: ${{ steps.source.outputs.sha }}
-        env:
-            TAG: ${{ inputs.tag }}
+            tag: ${{ steps.resolve.outputs.tag }}
+            sha: ${{ steps.resolve.outputs.sha }}
         steps:
-            - name: Require a full-package tag
-              run: '[[ "$TAG" =~ ^full-v[0-9]+\.[0-9]+\.[0-9]+-r[0-9]+\.[0-9]+\.[0-9]+$ ]]'
+            - name: Select and pin public source
+              id: resolve
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ inputs.tag }}
+              run: |
+                  set -euo pipefail
+                  pattern='^full-v[0-9]+[.][0-9]+[.][0-9]+-r[0-9]+[.][0-9]+[.][0-9]+$'
+                  if [[ -z "$TAG" ]]; then
+                      tags=$(gh api --paginate "repos/$GITHUB_REPOSITORY/tags?per_page=100" --jq '.[].name')
+                      TAG=$(awk -v re="$pattern" '$0 ~ re' <<< "$tags" | sort -V | tail -n 1)
+                  fi
+                  if [[ ! "$TAG" =~ $pattern ]]; then
+                      echo "No valid full-package source tag. Refusing to build."
+                      exit 1
+                  fi
+                  sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq 'select(.object.type == "commit") | .object.sha')
+                  if [[ ! "$sha" =~ ^[0-9a-f]{40}$ ]]; then
+                      echo "Expected a lightweight tag pointing to a commit."
+                      exit 1
+                  fi
+                  echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+                  echo "sha=$sha" >> "$GITHUB_OUTPUT"
+                  echo "Source: $TAG ($sha)" >> "$GITHUB_STEP_SUMMARY"
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   sparse-checkout: .github/full
@@ -41,21 +58,22 @@ jobs:
                   path: controls
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
-                  ref: refs/tags/${{ inputs.tag }}
+                  ref: ${{ steps.resolve.outputs.sha }}
                   persist-credentials: false
                   path: source
-            - id: source
-              name: Verify independent snapshot and versions
+            - name: Verify independent snapshot and versions
+              env:
+                  TAG: ${{ steps.resolve.outputs.tag }}
+                  SHA: ${{ steps.resolve.outputs.sha }}
               working-directory: source
               run: |
                   parents=$(git cat-file -p HEAD | sed -n '/^$/q; /^parent /p')
                   cli_version=$(jq -er .version cli/package.json)
                   runner_version=$(jq -er .version cli/runner-version.json)
-                  if [[ -n "$parents" || "$TAG" != "full-v$cli_version-r$runner_version" ]]; then
+                  if [[ "$(git rev-parse HEAD)" != "$SHA" || -n "$parents" || "$TAG" != "full-v$cli_version-r$runner_version" ]]; then
                       echo "Expected an independent source snapshot matching both versions."
                       exit 1
                   fi
-                  echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
                   rm -rf .git
             - name: Check source before running build scripts
               run: |
@@ -67,6 +85,7 @@ jobs:
               if: inputs.mode == 'test'
               env:
                   GH_TOKEN: ${{ github.token }}
+                  TAG: ${{ steps.resolve.outputs.tag }}
               run: |
                   releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
                   if grep -Fxq "$TAG" <<< "$releases"; then
@@ -87,6 +106,7 @@ jobs:
                   bash controls/.github/full/package.sh
                   python3 controls/.github/full/privacy.py packages --archives
                   cd packages
+                  export LC_ALL=C
                   sha256sum shapi-full-* > SHA256SUMS
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
               with:
@@ -121,12 +141,15 @@ jobs:
             - name: Test the extracted executable on its target OS
               shell: bash
               env:
-                  TAG: ${{ inputs.tag }}
+                  TAG: ${{ needs.build.outputs.tag }}
               run: python3 .github/full/smoke.py "${{ matrix.target }}"
 
-    draft:
+    publish:
         needs: [build, smoke]
-        if: inputs.mode == 'draft'
+        if: inputs.mode == 'draft' || inputs.mode == 'release'
+        concurrency:
+            group: full-publish-${{ needs.build.outputs.tag }}
+            cancel-in-progress: false
         runs-on: ubuntu-24.04
         timeout-minutes: 10
         permissions:
@@ -136,16 +159,23 @@ jobs:
               with:
                   name: full-packages
                   path: packages
-            - name: Create draft only, never replace a release
+            - name: Create a new draft or publish a verified release
               env:
                   GH_TOKEN: ${{ github.token }}
-                  TAG: ${{ inputs.tag }}
+                  TAG: ${{ needs.build.outputs.tag }}
                   SHA: ${{ needs.build.outputs.sha }}
+                  MODE: ${{ inputs.mode }}
               working-directory: packages
               run: |
+                  set -euo pipefail
+                  case "$MODE" in
+                      draft) flags=(--draft) ;;
+                      release) flags=(--draft=false) ;;
+                      *) exit 1 ;;
+                  esac
                   current=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)
                   if [[ -z "$SHA" || "$current" != "$SHA" ]]; then
-                      echo "Source tag changed. Refusing to create draft."
+                      echo "Source tag changed. Refusing to publish."
                       exit 1
                   fi
                   releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
@@ -153,7 +183,9 @@ jobs:
                       echo "Release already exists. No changes made."
                       exit 1
                   fi
-                  sha256sum -c --strict SHA256SUMS
-                  gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --draft \
+                  files=(shapi-full-{linux,macos}-{arm64,x64}.tar.gz shapi-full-windows-x64.zip)
+                  sha256sum "${files[@]}" > "$RUNNER_TEMP/expected-sums"
+                  cmp SHA256SUMS "$RUNNER_TEMP/expected-sums"
+                  gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag "${flags[@]}" \
                       --title "SHAPI $TAG" --notes "CLI, Runner, Hub + Web. Source: $SHA" \
-                      SHA256SUMS shapi-full-*.tar.gz shapi-full-windows-x64.zip
+                      SHA256SUMS "${files[@]}"

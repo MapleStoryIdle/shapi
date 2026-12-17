@@ -17,13 +17,23 @@ independent. A request for one never authorizes the others.
    noreply email. Push only a new lightweight tag `full-vX.Y.Z-rA.B.C`
    matching cli/package.json and cli/runner-version.json. Never push private
    branches, history or credentials. Do not move existing tags.
-4. In Actions → Build SHAPI full packages → Run workflow, select main and
-   enter the tag. Default `test` checks existing downloads if published,
-   builds five archives, then tests checksums, the CLI, loopback Hub and Web
-   on the five target systems. Artifacts expire after one day.
-5. For an unreleased tag, choose `draft` to repeat the gates and create an
-   unpublished Release with SHA256SUMS. Review the source commit, assets and
-   release notes, then publish manually. Never replace an existing release.
+4. Open [Build SHAPI full packages](https://github.com/MapleStoryIdle/shapi/actions/workflows/release.yml)
+   → Run workflow on main. Leave the tag empty for the highest full version
+   (numeric CLI version first, then Runner), or enter an exact full tag.
+   This selects an already public snapshot, never a local branch. The run
+   summary shows the selected tag and commit.
+5. Choose the mode. All modes scan source and packages, build five archives
+   and verify checksums, CLI, loopback Hub, embedded Web and bundled notices
+   on the five target systems.
+   - `test` (default): also recheck current downloads if published. No release
+     writes. Temporary artifacts expire after one day.
+   - `draft`: create an unpublished Release. Review and publish it manually.
+   - `release`: publish immediately after all checks pass. No further prompt.
+
+Both write modes require a new tag without any existing release or draft.
+A moved tag or failed check stops publication. No fallback to older tags.
+For example, to test the latest snapshot:
+`gh workflow run release.yml -R MapleStoryIdle/shapi --ref main -f mode=test`.
 
 No push trigger, self-hosted runner, SSH, production credentials, Homebrew,
 installer update, or Runner-only release belongs to this workflow.
