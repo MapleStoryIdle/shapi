@@ -1,0 +1,38 @@
+{
+    "name": "hapi",
+    "private": true,
+    "workspaces": [
+        "cli",
+        "shared",
+        "hub",
+        "web",
+        "website",
+        "docs"
+    ],
+    "patchedDependencies": {
+        "@assistant-ui/tap@0.3.6": "patches/@assistant-ui%2Ftap@0.3.6.patch"
+    },
+    "scripts": {
+        "build:single-exe": "bun run download:tunwg && bun run build:web && (cd hub && bun run generate:embedded-web-assets) && (cd cli && bun run build:exe:allinone)",
+        "build:single-exe:all": "bun run download:tunwg && bun run build:web && (cd hub && bun run generate:embedded-web-assets) && (cd cli && bun run build:exe:allinone:all)",
+        "download:tunwg": "bun run hub/scripts/download-tunwg.ts",
+        "build:web": "cd web && bun run build",
+        "typecheck": "bun run typecheck:cli && bun run typecheck:web && bun run typecheck:hub",
+        "typecheck:cli": "cd cli && bun run typecheck",
+        "typecheck:hub": "cd hub && bun run typecheck",
+        "typecheck:web": "cd web && bun run typecheck",
+        "test:mobile-layout": "bun scripts/check-mobile-layout-contract.ts"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.60.0",
+        "concurrently": "^10.0.5",
+        "playwright": "1.60.0",
+        "react-devtools-core": "^7.0.1",
+        "vite-plugin-pwa": "^1.3.0"
+    },
+    "resolutions": {
+        "nanoid": "5.1.16",
+        "qs": "6.16.0",
+        "shell-quote": "1.10.0"
+    }
+}

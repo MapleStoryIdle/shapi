@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-exe/
+dist-runner-exe/
+.env*
+*.db
+*.sqlite*
+hub/src/web/embeddedAssets.generated.ts
+shared/tools/tunwg/tunwg-*
+cli/src/test/
+web/src/test/
