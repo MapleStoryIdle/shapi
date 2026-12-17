@@ -25,7 +25,13 @@ if hashlib.sha256(package.read_bytes()).hexdigest() != checksums[package.name]:
 
 with tempfile.TemporaryDirectory() as tmp:
     shutil.unpack_archive(package, tmp)
-    exe = Path(tmp) / 'shapi-full' / ('shapi.exe' if system == 'windows' else 'shapi')
+    root = Path(tmp) / 'shapi-full'
+    for file in ('README.md', 'docs/guide/first-run.md', 'docs/guide/using-shapi.md',
+                 'LICENSE', 'NOTICE', 'cli/NOTICE', 'cli/LICENSE', 'licenses/tunwg-LICENSE',
+                 'licenses/ripgrep-LICENSE', 'licenses/difftastic-LICENSE'):
+        if not (root / file).is_file():
+            sys.exit(f'Missing package file: {file}')
+    exe = root / ('shapi.exe' if system == 'windows' else 'shapi')
     url = 'http://127.0.0.1:3006'
     env = dict(os.environ, HAPI_HOME=str(Path(tmp) / 'home'), HAPI_PUBLIC_URL=url,
                HAPI_REGISTRATION_MODE='open')

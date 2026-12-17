@@ -8,14 +8,15 @@ import tarfile
 import zipfile
 
 BLOCKED = {'.env', '.ssh', '.dws', '.hapi', '.shapi', '.npmrc', '.git', '.github',
-           '.gitleaksignore', '.gitleaks.toml', 'credentials.json', 'id_rsa', 'id_ed25519'}
+           '.codex', '.claude', '.gnupg', '.gitleaksignore', '.gitleaks.toml', 'credentials.json', 'id_rsa', 'id_ed25519'}
 RULES = {
     'DingTalk webhook': rb'(?:oapi|api)\.dingtalk\.com/[^\s"\']{0,180}access_token=[A-Za-z0-9_-]{16,}',
     'DingTalk identifier': rb'\bding[a-z0-9]{14,40}\b',
     'embedded account': rb'''(?i)\b(?:corpId|appKey|appSecret|unionId|staffId|robotCode|organizationId|accessToken|refreshToken|clientSecret)["']?\s*[:=]\s*["'][a-z0-9_./+=-]{12,}["']''',
     'private key': rb'-----BEGIN (?:RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY-----',
     'access key': rb'(?:gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{70,}|sk-[A-Za-z0-9_-]{40,}|AKIA[A-Z0-9]{16}|LTAI[A-Za-z0-9]{16,})',
-    'private configuration': rb'/Users/[^/\s]+/\.(?:ssh|config/dws|dws|hapi|shapi)/',
+    'private configuration': rb'/Users/[^/\s]+/(?:IdeaProjects|\.(?:agents|codex|ssh|config/dws|dws|hapi|shapi))/',
+    'deployment URL': rb'https?://(?:hapi|shapi)\.(?!(?:example(?:\.com)?|local|test|invalid|localhost)\b)[a-z0-9-]+\.[a-z]{2,}',
 }
 PATTERNS = {label: re.compile(pattern) for label, pattern in RULES.items()}
 
@@ -57,7 +58,9 @@ def archive(path):
 
 
 root = Path(sys.argv[1])
-if root.name == 'source':
+if not root.is_dir() or root.is_symlink():
+    sys.exit('Expected a standalone directory')
+if sys.argv[2:] != ['--archives']:
     count = 0
     for item in root.rglob('*'):
         if item.is_symlink():
@@ -65,6 +68,8 @@ if root.name == 'source':
         if item.is_file():
             check(item.relative_to(root), item.read_bytes())
             count += 1
+    if not count:
+        sys.exit('Empty source snapshot')
     print(f'Checked {count} source files')
 else:
     for target in ('linux-arm64', 'linux-x64', 'macos-arm64', 'macos-x64', 'windows-x64'):

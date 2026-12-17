@@ -57,8 +57,7 @@ jobs:
                   curl -fsSL --retry 3 https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz -o scanner.tar.gz
                   echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  scanner.tar.gz' | sha256sum -c -
                   tar xzf scanner.tar.gz gitleaks
-                  ./gitleaks dir --no-banner --redact source
-                  python3 controls/.github/full/privacy.py source
+                  PATH="$PWD:$PATH" bash controls/.github/full/preflight.sh source
             - name: Recheck existing downloads in test mode
               if: inputs.mode == 'test'
               env:
@@ -68,7 +67,7 @@ jobs:
                   if grep -Fxq "$TAG" <<< "$releases"; then
                       gh release download "$TAG" -R "$GITHUB_REPOSITORY" -D existing
                       (cd existing && sha256sum --strict -c SHA256SUMS)
-                      python3 controls/.github/full/privacy.py existing
+                      python3 controls/.github/full/privacy.py existing --archives
                   fi
             - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
               with:
@@ -81,7 +80,7 @@ jobs:
             - name: Package, inspect and checksum
               run: |
                   bash controls/.github/full/package.sh
-                  python3 controls/.github/full/privacy.py packages
+                  python3 controls/.github/full/privacy.py packages --archives
                   cd packages
                   sha256sum shapi-full-* > SHA256SUMS
             - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -140,6 +139,11 @@ jobs:
               working-directory: packages
               run: |
                   [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" == "$SHA" ]]
+                  releases=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name')
+                  if grep -Fxq "$TAG" <<< "$releases"; then
+                      echo "Release already exists. No changes made."
+                      exit 1
+                  fi
                   sha256sum -c --strict SHA256SUMS
                   gh release create "$TAG" -R "$GITHUB_REPOSITORY" --verify-tag --draft \
                       --title "SHAPI $TAG" --notes "CLI, Runner, Hub + Web. Source: $SHA" \
