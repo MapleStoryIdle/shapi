@@ -1,5 +1,7 @@
 # Installation
 
+> **完整包用户**：[首次配置](./first-run.md) · [使用与排错](./using-shapi.md)。以下为其他安装方式。
+
 Install the SHAPI CLI and set up the hub.
 
 ## Prerequisites
@@ -79,12 +81,6 @@ updates a Runner:
 
 ```bash
 curl -fsSL https://your-hub.example/install.sh | sh -s -- --base-url https://your-hub.example
-```
-
-The production Hub needs no URL argument:
-
-```bash
-curl -fsSL https://hapi.ye2moe.fun/install.sh | sh
 ```
 
 The installer shows download progress, verifies the release SHA-256, replaces

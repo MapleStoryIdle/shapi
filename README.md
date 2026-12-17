@@ -1,6 +1,10 @@
 # SHAPI
 
-Run official Claude Code / Codex / Gemini / OpenCode sessions locally and control them remotely through a Web / PWA / Telegram Mini App.
+[**下载 SHAPI 完整包**](https://github.com/MapleStoryIdle/shapi/releases/tag/full-v1.0.4-r1.1.74) · [首次配置](docs/guide/first-run.md) · [使用与排错](docs/guide/using-shapi.md) · [对应构建源码](https://github.com/MapleStoryIdle/shapi/tree/full-v1.0.4-r1.1.74)
+
+包含 Hub、内置 Web、CLI 和 Runner，提供 macOS、Linux（x64 / ARM64）与 Windows x64。**已下载完整包的用户不需要再安装 Runner-only 版本。**
+
+Run official Claude Code / Codex / OpenCode sessions locally and control them remotely through a Web / PWA / Telegram Mini App.
 
 > **Why SHAPI?** SHAPI is a local-first evolution of [upstream HAPI](https://github.com/tiann/hapi) and an alternative to [upstream Happy](https://github.com/slopus/happy). See [Why SHAPI?](docs/guide/why-hapi.md) for the key differences.
 
@@ -9,7 +13,7 @@ Run official Claude Code / Codex / Gemini / OpenCode sessions locally and contro
 - **Seamless Handoff** - Work locally, switch to remote when needed, switch back anytime. No context loss, no session restart.
 - **Native First** - SHAPI wraps your AI agent instead of replacing it. Same terminal, same experience, same muscle memory.
 - **AFK Without Stopping** - Step away from your desk? Approve AI requests from your phone with one tap.
-- **Your AI, Your Choice** - Claude Code, Codex, Cursor Agent, Gemini, OpenCode—different models, one unified workflow.
+- **Your AI, Your Choice** - Claude Code, Codex, Cursor Agent, OpenCode—different models, one unified workflow.
 - **Terminal Anywhere** - Run commands from your phone or browser, directly connected to the working machine.
 - **Voice Control** - Talk to your AI agent hands-free using the built-in voice assistant.
 - **Workspace Browser** - Opt-in via one or more `shapi runner start --workspace-root <path>` flags: browse scoped file trees from the web. Sessions can still start in any directory the runner can access.
@@ -20,23 +24,11 @@ https://github.com/user-attachments/assets/38230353-94c6-4dbe-9c29-b2a2cc457546
 
 ## Getting Started
 
-Until the first SHAPI package release is published, build the all-in-one binary
-from this repository (macOS/Linux):
+Download the [all-in-one release](https://github.com/MapleStoryIdle/shapi/releases/tag/full-v1.0.4-r1.1.74) for your platform and verify it against the included SHA256SUMS. Extract it and run `./shapi --version` (Windows: `.\shapi.exe --version`). The Hub includes the Web UI. Install and authenticate the AI CLI you want to use on the Runner host.
 
-```bash
-git clone https://github.com/MapleStoryIdle/shapi.git
-cd shapi
-bun install
-bun run build:single-exe
-SHAPI_BUILD="$(find cli/dist-exe -type f -name hapi | head -n 1)"
-sudo install "$SHAPI_BUILD" /usr/local/bin/shapi
-sudo ln -sf /usr/local/bin/shapi /usr/local/bin/hapi
+Start with [first-time setup](docs/guide/first-run.md) and [daily use](docs/guide/using-shapi.md). For this particular build, use the [matching source snapshot](https://github.com/MapleStoryIdle/shapi/tree/full-v1.0.4-r1.1.74), not the development branch.
 
-shapi hub --relay     # start hub with E2E encrypted relay
-shapi                 # run Claude Code
-```
-
-### Install or update a runner
+### Alternative: Runner-only installation for an existing Hub
 
 The Hub serves a small installer and release manifest while Runner binaries are
 hosted by GitHub Releases. Run the same command for the first installation and
@@ -44,12 +36,6 @@ every later manual update:
 
 ```bash
 curl -fsSL https://hub.example.com/install.sh | sh -s -- --base-url https://hub.example.com
-```
-
-For the production Hub, the URL is built in:
-
-```bash
-curl -fsSL https://hapi.ye2moe.fun/install.sh | sh
 ```
 
 The Hub's `/downloads/runner/latest.json` points to an immutable `runner-v*`
