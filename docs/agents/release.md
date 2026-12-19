@@ -38,6 +38,24 @@ For example, to test the latest snapshot:
 No push trigger, self-hosted runner, SSH, production credentials, Homebrew,
 installer update, or Runner-only release belongs to this workflow.
 
+## Android client in the full-package workflow
+
+The separate Android job uses only the audited workflow commit on public main,
+not the independent desktop tag. The summary records both source revisions.
+See [Android usage and test builds](../../android/README.md). The version is
+1.0.GITHUB_RUN_NUMBER; keep this workflow and monotonically increasing run number.
+Test builds use a different app ID and an ephemeral signer, never signing secrets.
+
+For draft/release an owner must configure one dedicated, backed-up signing key.
+Use repository Actions secrets ANDROID_KEYSTORE_BASE64 (single-line base64),
+ANDROID_KEY_ALIAS, ANDROID_STORE_PASSWORD, ANDROID_KEY_PASSWORD and Actions
+variable ANDROID_CERT_SHA256 (the certificate fingerprint, 64 lowercase hex
+characters without separators). Never commit keys or put credentials into inputs.
+Use the same key for all updates. Missing settings, mismatched certificates,
+unexpected permissions or failed checks block publication of the whole release.
+Only the signed shapi-android.apk and its SHA256SUMS entry are added to the
+existing five downloads. No existing tag, release or installer is modified.
+
 ## Hybrid deployment
 
 Deploy the remote Hub with embedded Web and upgrade only the local Runner.

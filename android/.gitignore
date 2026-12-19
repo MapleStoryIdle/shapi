@@ -1,0 +1,6 @@
+/out/
+*.jks
+*.keystore
+*.p12
+*.apk
+local.properties

@@ -1,4 +1,4 @@
-"""Scan the source snapshot or every regular member of the five full packages.
+"""Scan the source snapshot or every regular member of the five full packages and Android APK.
 Never print secrets, file contents or arbitrary paths in public build logs.
 """
 from pathlib import Path
@@ -23,12 +23,26 @@ PATTERNS = {label: re.compile(pattern) for label, pattern in RULES.items()}
 
 def check(path, data):
     if BLOCKED.intersection(path.parts) or path.name.startswith('.env.') or path.suffix in {
-        '.db', '.sqlite', '.sqlite3', '.log', '.pem', '.p12', '.pfx', '.key', '.jsonl'
+        '.db', '.sqlite', '.sqlite3', '.log', '.pem', '.p12', '.pfx', '.key', '.jsonl', '.jks', '.keystore'
     }:
         sys.exit('Unexpected private file type')
     for label, pattern in PATTERNS.items():
         if pattern.search(data):
             sys.exit(f'Privacy check failed: {label} (value withheld)')
+
+
+def apk(path):
+    required = {'AndroidManifest.xml', 'classes.dex', 'resources.arsc', 'assets/download.js'}
+    with zipfile.ZipFile(path) as z:
+        names = z.namelist()
+        if len(names) != len(set(names)) or not required.issubset(names):
+            sys.exit('Missing or duplicate Android entry')
+        for name in names:
+            if name not in required and not re.fullmatch(
+                    r'res/drawable-xxxhdpi(?:-v4)?/icon.png|META-INF/(?:MANIFEST.MF|[A-Z0-9_-]{1,8}\.(?:SF|RSA|EC))', name):
+                sys.exit('Unexpected APK entry')
+            check(Path(name), z.read(name))
+    print('Verified Android package contents')
 
 
 def archive(path):
@@ -60,7 +74,12 @@ def archive(path):
 root = Path(sys.argv[1])
 if not root.is_dir() or root.is_symlink():
     sys.exit('Expected a standalone directory')
-if sys.argv[2:] != ['--archives']:
+if sys.argv[2:] == ['--apk']:
+    files = list(root.glob('*.apk'))
+    if len(files) != 1 or files[0].name not in ('shapi-android.apk', 'shapi-android-test.apk'):
+        sys.exit('Expected exactly one signed APK')
+    apk(files[0])
+elif sys.argv[2:] != ['--archives']:
     count = 0
     for item in root.rglob('*'):
         if item.is_symlink():
@@ -72,6 +91,8 @@ if sys.argv[2:] != ['--archives']:
         sys.exit('Empty source snapshot')
     print(f'Checked {count} source files')
 else:
+    if (root / 'shapi-android.apk').exists():
+        apk(root / 'shapi-android.apk')
     for target in ('linux-arm64', 'linux-x64', 'macos-arm64', 'macos-x64', 'windows-x64'):
         suffix = 'zip' if target == 'windows-x64' else 'tar.gz'
         archive(root / f'shapi-full-{target}.{suffix}')
