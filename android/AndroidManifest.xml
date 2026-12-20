@@ -1,0 +1,18 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="io.github.maplestoryidle.shapi">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <application android:allowBackup="false" android:usesCleartextTraffic="false"
+        android:icon="@drawable/icon" android:label="SHAPI" android:theme="@style/AppTheme">
+        <activity android:name="io.github.maplestoryidle.shapi.MainActivity"
+            android:exported="true" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <provider android:name="io.github.maplestoryidle.shapi.PhotoProvider"
+            android:authorities="io.github.maplestoryidle.shapi.photo"
+            android:exported="false" android:grantUriPermissions="true"/>
+    </application>
+</manifest>

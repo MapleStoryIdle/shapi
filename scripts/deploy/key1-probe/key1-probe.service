@@ -1,0 +1,26 @@
+[Unit]
+Description=key1 host resource and SHAPI health probe
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/libexec/key1-host-probe.py vda /var/log/key1-probe/host.jsonl
+Restart=on-failure
+RestartSec=10s
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=6
+CPUQuota=15%
+MemoryMax=48M
+TasksMax=8
+LogsDirectory=key1-probe
+LogsDirectoryMode=0750
+UMask=0027
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

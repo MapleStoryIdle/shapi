@@ -1,0 +1,611 @@
+[
+  {
+    "text": "查询流水线状态",
+    "gold": [
+      "cli:pipeline/list"
+    ]
+  },
+  {
+    "text": "查询自动化任务",
+    "gold": [
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "检索项目历史记忆与经验",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "查询数据库表结构",
+    "gold": [
+      "cli:db/schema"
+    ]
+  },
+  {
+    "text": "查线上日志",
+    "gold": [
+      "cli:bc-logs/*"
+    ]
+  },
+  {
+    "text": "按 trace id 搜索日志",
+    "gold": [
+      "cli:bc-logs/*"
+    ]
+  },
+  {
+    "text": "只读核实 SHAPI 公开发布 GitHub Actions 是否打包 Android APK",
+    "gold": [
+      "cli:gh/*"
+    ]
+  },
+  {
+    "text": "aliyun-cli services 查看阿里云可用服务命令",
+    "gold": [
+      "cli:aliyun-cli/*"
+    ]
+  },
+  {
+    "text": "飞书 查文档内容",
+    "gold": [
+      "cli:lark-cli/*"
+    ]
+  },
+  {
+    "text": "上传 H5 游戏包",
+    "gold": [
+      "mcp:mcp-taptap-h5"
+    ]
+  },
+  {
+    "text": "帮我把当前分支合并到 dev",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "合并当前分支到指定目标分支并推送",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "分享一个本地文件生成公开链接",
+    "gold": [
+      "skill:public-share"
+    ]
+  },
+  {
+    "text": "撤销之前分享的文件链接",
+    "gold": [
+      "skill:public-share"
+    ]
+  },
+  {
+    "text": "先评估开发风险，再安排多人协作",
+    "gold": [
+      "skill:agent-team"
+    ]
+  },
+  {
+    "text": "组织多个子代理分别做开发和测试",
+    "gold": [
+      "skill:agent-team"
+    ]
+  },
+  {
+    "text": "查看项目环境",
+    "gold": [
+      "cli:db/list"
+    ]
+  },
+  {
+    "text": "SHAPI 成长中心知识记忆库存只读审计及检索诊断",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "SHAPI 混合部署后验证记忆服务",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "查看流水线执行状态",
+    "gold": [
+      "cli:pipeline/list"
+    ]
+  },
+  {
+    "text": "SHAPI 项目管理功能开发，复用禅道 webhook 和流水线功能代码，不运行真实 CI",
+    "gold": [
+      "cli:pipeline/list",
+      "cli:zentao/list"
+    ]
+  },
+  {
+    "text": "SHAPI 查看已配置的自动化任务和执行结果",
+    "gold": [
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "SHAPI 真实历史会话记忆回放评测，对比当前、混合检索和重排序",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "SHAPI 项目记忆检索效果诊断，核查可用范围和 Runner 重启后工具发现",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "SHAPI 查看已配置的每日记忆采集与检索效果复盘任务",
+    "gold": [
+      "cli:memory/search",
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "SHAPI 本地离线中文检索对比实验，QMD、Mem0、OpenViking 和 BGE 重排",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "SHAPI 项目记忆近期检索质量诊断与精准度设置",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "SHAPI 项目记忆检索效果诊断，核查可用范围和 Runner 重启后工具发现",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "GitLab 创建 MR",
+    "gold": []
+  },
+  {
+    "text": "使用 CNB 访问令牌只读查询我可访问的仓库列表",
+    "gold": []
+  },
+  {
+    "text": "key1 主机探针 key1-probe 查询端口和系统服务",
+    "gold": []
+  },
+  {
+    "text": "SHAPI API 服务发现，GitLab MR 云效 API 接入并精简内置 CLI",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 当前项目默认数据库只读权限申请，当前会话 credential_denied",
+    "gold": [
+      "cli:db/status"
+    ]
+  },
+  {
+    "text": "SHAPI 邮箱收件扩展 Google Gmail Microsoft Outlook Hotmail OAuth 登录接入",
+    "gold": [
+      "cli:mail/search"
+    ]
+  },
+  {
+    "text": "SHAPI 混合部署 Hub Web 到远端并升级本机 Runner",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 生产 Hub 部署完成 HTTP 服务验证 key1 端口和可用性",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 工作区流水线设置，添加只读连接，复用既有 API 类型凭证",
+    "gold": [
+      "cli:gh/*"
+    ]
+  },
+  {
+    "text": "评估 SHAPI 多账号邮件收件箱与 Agent 指定账号查询，邮件只读方案",
+    "gold": [
+      "cli:mail/search"
+    ]
+  },
+  {
+    "text": "SHAPI 成长中心审计当前项目 32 条待学习记忆，读取候选记忆与未生效原因",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "查看数据库表结构",
+    "gold": [
+      "cli:db/schema"
+    ]
+  },
+  {
+    "text": "查看 SHAPI 插件页流水线设置为什么加载失败",
+    "gold": [
+      "cli:pipeline/list"
+    ]
+  },
+  {
+    "text": "TapTap H5 广告接入",
+    "gold": [
+      "mcp:mcp-taptap-h5"
+    ]
+  },
+  {
+    "text": "TapTap Maker 游戏制作 Lua LSP",
+    "gold": [
+      "mcp:mcp-maker-lua-lsp"
+    ]
+  },
+  {
+    "text": "TapTap 应用管理 H5 游戏开发、上传、广告、排行榜",
+    "gold": [
+      "cli:taptap-cli/*"
+    ]
+  },
+  {
+    "text": "Lua 代码诊断",
+    "gold": [
+      "mcp:mcp-maker-lua-lsp"
+    ]
+  },
+  {
+    "text": "查询禅道 Bug",
+    "gold": [
+      "cli:zentao/list"
+    ]
+  },
+  {
+    "text": "最近有哪些自动化任务",
+    "gold": [
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "看下 kubectl 当前集群上下文",
+    "gold": [
+      "cli:kubectl/*"
+    ]
+  },
+  {
+    "text": "Docker 的容器日志怎么查",
+    "gold": [
+      "cli:docker/*"
+    ]
+  },
+  {
+    "text": "按 Trace ID 查业务日志",
+    "gold": [
+      "cli:bc-logs/*"
+    ]
+  },
+  {
+    "text": "查看 GitHub Actions 的用法",
+    "gold": [
+      "cli:gh/*"
+    ]
+  },
+  {
+    "text": "TapTap 小游戏怎么接激励视频",
+    "gold": [
+      "cli:taptap-cli/*"
+    ]
+  },
+  {
+    "text": "H5 小游戏的好友分享接口怎么用",
+    "gold": [
+      "mcp:mcp-taptap-h5"
+    ]
+  },
+  {
+    "text": "查看 TapTap Maker 项目状态",
+    "gold": [
+      "mcp:mcp-taptap-maker"
+    ]
+  },
+  {
+    "text": "让 Maker 帮我生成一个游戏资源",
+    "gold": [
+      "mcp:mcp-taptap-maker"
+    ]
+  },
+  {
+    "text": "TapTap Maker 预览游戏",
+    "gold": [
+      "mcp:mcp-taptap-maker"
+    ]
+  },
+  {
+    "text": "TapTap 游戏上传",
+    "gold": [
+      "cli:taptap-cli/*"
+    ]
+  },
+  {
+    "text": "飞书文档的命令用法和操作指引",
+    "gold": [
+      "cli:lark-cli/*"
+    ]
+  },
+  {
+    "text": "查询项目历史经验",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "查询禅道 Bug 进度",
+    "gold": [
+      "cli:zentao/list"
+    ]
+  },
+  {
+    "text": "自动化任务列表",
+    "gold": [
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "发布会话分享链接",
+    "gold": [
+      "skill:public-share"
+    ]
+  },
+  {
+    "text": "发布文件外链并收集反馈",
+    "gold": [
+      "skill:public-share"
+    ]
+  },
+  {
+    "text": "查询禅道缺陷详情",
+    "gold": [
+      "cli:zentao/list"
+    ]
+  },
+  {
+    "text": "流水线失败节点",
+    "gold": [
+      "cli:pipeline/list"
+    ]
+  },
+  {
+    "text": "查项目历史记忆",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "定时任务执行记录",
+    "gold": [
+      "cli:automation/list"
+    ]
+  },
+  {
+    "text": "查询数据库表结构并执行只读 SQL",
+    "gold": [
+      "cli:db/schema",
+      "cli:db/query"
+    ]
+  },
+  {
+    "text": "搜索项目记忆",
+    "gold": [
+      "cli:memory/search"
+    ]
+  },
+  {
+    "text": "node_repl",
+    "gold": [
+      "mcp:mcp-node-repl"
+    ]
+  },
+  {
+    "text": "git-merge-current-to-target",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "agent-team",
+    "gold": [
+      "skill:agent-team"
+    ]
+  },
+  {
+    "text": "bc-prod-obs 查询生产日志",
+    "gold": [
+      "cli:bc-prod-obs/*"
+    ]
+  },
+  {
+    "text": "lark-cli 查询飞书日历",
+    "gold": [
+      "cli:lark-cli/*"
+    ]
+  },
+  {
+    "text": "查流水线",
+    "gold": [
+      "cli:pipeline/list"
+    ]
+  },
+  {
+    "text": "GitHub PR",
+    "gold": [
+      "cli:gh/*"
+    ]
+  },
+  {
+    "text": "TapTap 获取应用信息",
+    "gold": [
+      "cli:taptap-cli/*"
+    ]
+  },
+  {
+    "text": "查询表结构DDL",
+    "gold": [
+      "cli:db/ddl"
+    ]
+  },
+  {
+    "text": "使用 agent-team 分工协作",
+    "gold": [
+      "skill:agent-team"
+    ]
+  },
+  {
+    "text": "把当前分支合并到 dev",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "提交并推送当前分支，再合到测试分支",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "把这个分支合到 main，等我确认再推目标分支",
+    "gold": [
+      "skill:git-merge-current-to-target"
+    ]
+  },
+  {
+    "text": "把这份报告生成限时公开链接",
+    "gold": [
+      "skill:public-share"
+    ]
+  },
+  {
+    "text": "看下流水线和禅道 Bug 列表",
+    "gold": [
+      "cli:pipeline/list",
+      "cli:zentao/list"
+    ]
+  },
+  {
+    "text": "先看一下表结构，再给我看执行计划",
+    "gold": [
+      "cli:db/schema",
+      "cli:db/explain"
+    ]
+  },
+  {
+    "text": "查测试日志",
+    "gold": []
+  },
+  {
+    "text": "TapTap 云存档怎么接",
+    "gold": [
+      "mcp:mcp-taptap-h5"
+    ]
+  },
+  {
+    "text": "Maker 生成 3D 素材和音乐",
+    "gold": [
+      "mcp:mcp-taptap-maker"
+    ]
+  },
+  {
+    "text": "查看当前分支",
+    "gold": []
+  },
+  {
+    "text": "工具和插件诊断 CLI 能力匹配评估",
+    "gold": []
+  },
+  {
+    "text": "外部 CLI 接入和插件状态诊断",
+    "gold": []
+  },
+  {
+    "text": "Android adb 设备或模拟器 浏览器键盘复现",
+    "gold": []
+  },
+  {
+    "text": "taptap-publish-game",
+    "gold": []
+  },
+  {
+    "text": "ui-ux-pro-max",
+    "gold": []
+  },
+  {
+    "text": "taptap-package-management",
+    "gold": []
+  },
+  {
+    "text": "今天天气怎么样",
+    "gold": []
+  },
+  {
+    "text": "帮我做一份产品演示文稿",
+    "gold": []
+  },
+  {
+    "text": "让我的手机端 UI 更好看一些",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 来一次混合部署",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 混合部署 升级本机 Runner",
+    "gold": []
+  },
+  {
+    "text": "查询 Git 仓库分支",
+    "gold": []
+  },
+  {
+    "text": "查看仓库状态",
+    "gold": []
+  },
+  {
+    "text": "显示图片",
+    "gold": []
+  },
+  {
+    "text": "查看远程主机状态",
+    "gold": []
+  },
+  {
+    "text": "发送钉钉通知",
+    "gold": []
+  },
+  {
+    "text": "交接未完成的工作",
+    "gold": []
+  },
+  {
+    "text": "生成数据看板",
+    "gold": []
+  },
+  {
+    "text": "展示 CSV 表格",
+    "gold": []
+  },
+  {
+    "text": "SHAPI 替代 Codex 本地技能和插件",
+    "gold": []
+  },
+  {
+    "text": "TapTap",
+    "gold": [
+      "cli:taptap-cli/*"
+    ]
+  }
+]
