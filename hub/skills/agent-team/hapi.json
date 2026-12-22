@@ -1,0 +1,10 @@
+{
+    "id": "agent-team",
+    "name": "Agent Team",
+    "description": "Use risk-based review, focused tests and resource checks to verify changes in chat.",
+    "descriptions": {
+        "zh-CN": "在当前会话中按风险安排审查、测试和性能检查，修复后复验并报告结果。"
+    },
+    "version": "1.1.1",
+    "minimumRunnerVersion": "1.1.2"
+}
