@@ -1,0 +1,172 @@
+.pipeline-card {
+    display: block;
+    width: fit-content;
+    min-width: min(100%, 23rem);
+    max-width: min(100%, 35rem);
+    margin-inline: auto;
+    padding: 0.75rem 0.875rem;
+    text-align: start;
+    color: var(--app-fg);
+    background: color-mix(in srgb, var(--app-tool-card-bg) 38%, var(--app-bg));
+    border: 1px solid var(--app-border);
+    border-radius: 1rem;
+    transition: background-color 150ms, border-color 150ms;
+}
+
+@media (hover: hover) {
+    .pipeline-card:hover {
+        background: var(--app-tool-card-bg);
+        border-color: color-mix(in srgb, var(--app-fg) 16%, transparent);
+    }
+}
+
+.pipeline-card:focus-visible {
+    outline: 2px solid var(--app-link);
+    outline-offset: 2px;
+}
+
+.pipeline-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    overflow-wrap: anywhere;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--app-divider);
+}
+
+.pipeline-meta:empty {
+    display: none;
+}
+
+.pipeline-graph {
+    display: flex;
+    min-width: 100%;
+    max-width: 100%;
+    padding-top: 0.25rem;
+}
+
+.pipeline-omitted {
+    flex: none;
+    color: var(--app-hint);
+    font-size: 0.6875rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+}
+
+.pipeline-track {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-template-rows: 1.25rem auto auto;
+}
+
+.pipeline-node {
+    position: relative;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    justify-items: center;
+    min-width: 0;
+    padding-inline: 0.125rem;
+    text-align: center;
+}
+
+.pipeline-node:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(50% + 0.875rem);
+    top: 0.625rem;
+    width: calc(100% - 1.75rem);
+    border-top: 2px dashed color-mix(in srgb, var(--app-hint) 32%, transparent);
+}
+
+.pipeline-node[data-state="success"]::after {
+    border-top: 2px solid color-mix(in srgb, var(--color-emerald-600) 55%, transparent);
+}
+
+.pipeline-mark {
+    display: inline-grid;
+    width: 1.25rem;
+    height: 1.25rem;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.pipeline-mark svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.pipeline-mark:is([data-state="failed"], [data-state="success"], [data-state="waiting"]) {
+    background: currentColor;
+}
+
+.pipeline-mark:is([data-state="failed"], [data-state="success"], [data-state="waiting"]) svg {
+    color: var(--app-bg);
+    stroke-width: 3;
+    width: 0.8125rem;
+}
+
+.pipeline-mark[data-state="running"] {
+    background: var(--app-markdown-link);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-markdown-link) 13%, transparent);
+}
+
+.pipeline-mark[data-state="running"] svg {
+    color: var(--app-bg);
+    stroke-width: 2.75;
+}
+
+.pipeline-mark[data-state="queued"] {
+    opacity: 0.55;
+}
+
+.pipeline-node-name {
+    max-width: 100%;
+    margin-top: 0.375rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.125rem;
+}
+
+.pipeline-node-time {
+    max-width: 100%;
+    padding-top: 0.125rem;
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.pipeline-node[data-focus] :is(.pipeline-node-name, .pipeline-node-time) {
+    font-weight: 600;
+}
+
+.pipeline-detail-step {
+    position: relative;
+    padding-inline-start: 1.875rem;
+}
+
+.pipeline-detail-step > .pipeline-mark {
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0.75rem;
+}
+
+.pipeline-detail-step:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: calc(0.625rem - 1px);
+    top: 2.25rem;
+    bottom: -0.5rem;
+    border-inline-start: 2px dashed var(--app-divider);
+}
+
+.pipeline-detail-step[data-state="success"]::before {
+    border-inline-start: 2px solid color-mix(in srgb, var(--color-emerald-600) 55%, transparent);
+}
