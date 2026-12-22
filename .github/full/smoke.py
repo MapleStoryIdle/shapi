@@ -36,6 +36,18 @@ with tempfile.TemporaryDirectory() as tmp:
     env = dict(os.environ, HAPI_HOME=str(Path(tmp) / 'home'), HAPI_PUBLIC_URL=url,
                HAPI_REGISTRATION_MODE='open')
     version = os.environ['TAG'].split('-r')[0].removeprefix('full-v')
+    if system == 'linux':
+        # Check the payload itself, then run the public entry point with the
+        # inherited switch that otherwise makes Bun interpret "hub" as a script.
+        env.pop('BUN_BE_BUN', None)
+        binary = root / 'bin' / 'shapi'
+        result = subprocess.check_output([binary, '--version'], env=env, timeout=30, text=True)
+        if result.strip() != f'SHAPI version: {version}':
+            sys.exit('Linux payload is not the expected SHAPI executable')
+        link = Path(tmp) / 'shapi'
+        link.symlink_to(exe)
+        exe = link
+        env['BUN_BE_BUN'] = '1'
     actual = subprocess.check_output([exe, '--version'], env=env, timeout=30, text=True)
     if actual.strip() != f'SHAPI version: {version}':
         sys.exit('Unexpected CLI version')
