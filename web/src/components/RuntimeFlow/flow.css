@@ -1,0 +1,220 @@
+.runtime-shade { position: fixed; inset: 0; background: rgb(0 0 0 / .34); z-index: 90; }
+.runtime-flow {
+    --rf-card: var(--app-bg);
+    --rf-ink: var(--app-fg);
+    --rf-sub: var(--app-hint);
+    --rf-line: var(--app-divider);
+    --rf-base: color-mix(in srgb, var(--rf-card) 96%, #7484b5);
+    --rf-blue: #5458d9;
+    --rf-green: #08775d;
+    --rf-red: #c4432e;
+    --rf-edge: color-mix(in srgb, var(--rf-blue) 75%, var(--rf-card));
+    --rf-hi: color-mix(in srgb, var(--rf-blue) 10%, var(--rf-card));
+    position: fixed; z-index: 91; inset: 0; height: var(--app-viewport-height, 100dvh);
+    padding: var(--app-safe-area-top) var(--app-safe-area-right) var(--app-safe-area-bottom) var(--app-safe-area-left);
+    background: var(--rf-card); color: var(--rf-ink); outline: none; display: flex; flex-direction: column;
+    font-size: 14px; overflow: hidden;
+}
+:is([data-theme="dark"], [data-theme="oled"]) .runtime-flow {
+    --rf-blue: #b0b7ff; --rf-green: #4dd9b6; --rf-red: #ff977d;
+}
+@media (min-width: 640px) {
+    .runtime-flow {
+        width: 450px; height: min(90dvh, 870px); inset: 50% auto auto 50%; transform: translate(-50%, -50%);
+        border-radius: 21px; padding: 0;
+    }
+}
+.runtime-flow button { cursor: pointer; text-align: left; }
+.runtime-flow button:disabled { cursor: default; }
+.runtime-flow button:focus-visible { outline: 2px solid var(--rf-blue); outline-offset: -2px; }
+.runtime-flow svg { flex: none; }
+.runtime-flow header { flex: none; border-bottom: 1px solid var(--rf-line); padding: 0 19px 13px; }
+.runtime-flow small, .rf-line, .rf-scopes, .rf-node, .rf-gate, .rf-more, .rf-details button {
+    display: flex; align-items: center; gap: 6px;
+}
+.runtime-flow small { color: var(--rf-sub); font-size: 12px; line-height: 1.45; gap: 4px; }
+.rf-line { height: 52px; font-size: 18px; }
+.rf-line button { width: 40px; height: 42px; display: grid; place-items: center; margin: 0 -5px 0 -12px; }
+.rf-title { font-size: 16px; font-weight: 600; margin: 2px 0 4px; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.rf-state { margin-left: auto; color: var(--rf-sub); font-size: 12px; }
+.rf-state[data-live="true"] { color: var(--rf-green); }
+.rf-state::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 6px; }
+.rf-scopes { overflow-x: auto; margin: 10px 0 -4px; }
+.rf-scopes button { flex: none; padding: 7px 11px; border-radius: 9px; font-size: 13px; }
+.runtime-flow [aria-pressed="true"] { background: var(--rf-hi); color: var(--rf-blue); }
+.rf-body { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--rf-base); }
+.rf-map {
+    background: radial-gradient(color-mix(in srgb, var(--rf-sub) 18%, transparent) .85px, transparent 1px) 0 0/16px 16px;
+    flex: 1 0 auto; justify-content: center; padding: 20px 0; display: flex; align-items: center; flex-direction: column;
+}
+.rf-node {
+    background: var(--rf-card); border: 1px solid var(--rf-line); box-shadow: 0 2px 7px #21386306, 0 1px 2px #122f6005;
+    border-radius: 15px; position: relative;
+    width: fit-content; max-width: 90%; min-height: 66px; gap: 11px; padding: 9px 13px;
+}
+.rf-node span { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.rf-node b { display: block; font-size: 15px; font-weight: 600; line-height: 1.4; margin-bottom: 2px; }
+.rf-unobserved { color: var(--rf-sub); opacity: .85; }
+.rf-node b .rf-unobserved { display: inline-block; vertical-align: -2px; margin-left: 5px; }
+.rf-node > small { font-variant-numeric: tabular-nums; flex: none; }
+.rf-node > svg { color: var(--rf-sub); }
+.rf-node i { width: 36px; height: 36px; border-radius: 11px; color: var(--rf-blue); background: var(--rf-hi); display: grid; place-items: center; flex: none; }
+.rf-node i svg { width: 21px; height: 21px; }
+.rf-tool i { background: #9861f51c; color: color-mix(in srgb, #9861f5 78%, var(--rf-ink)); }
+.rf-wire { height: clamp(32px, 7dvh, 60px); width: 2px; background: var(--rf-edge); position: relative; }
+.rf-wire::after { content: ''; position: absolute; width: 7px; height: 7px; border: solid var(--rf-edge); border-width: 0 2px 2px 0; transform: rotate(45deg); bottom: 3px; left: -2.5px; }
+.rf-tool { border-color: color-mix(in srgb, var(--rf-edge) 45%, var(--rf-line)); }
+.rf-result[data-busy="true"] { border-color: var(--rf-edge); box-shadow: 0 0 0 3px var(--rf-hi); }
+.rf-gate { width: fit-content; max-width: 90%; color: var(--rf-sub); background: var(--rf-card); border: 1px solid var(--rf-line); font-size: 12px; border-radius: 22px; padding: 6px 13px; font-weight: 550; }
+.rf-credential { min-height: 42px; overflow-wrap: anywhere; }
+.rf-gate[data-approved="true"] { color: var(--rf-green); }
+.runtime-flow [data-error="true"], .rf-node[data-error="true"] i { color: var(--rf-red); border-color: var(--rf-red); }
+.rf-more { flex: none; padding: 0 19px; width: 100%; border-top: 1px solid var(--rf-line); background: var(--rf-card); height: 52px; font-size: 13px; }
+.rf-more small { margin-left: auto; }
+.rf-details { flex: none; padding: 0 14px 12px; background: var(--rf-card); }
+.rf-details button { font-size: 13px; min-height: 46px; width: 100%; border-radius: 9px; padding: 6px 8px; }
+.rf-details time { font-variant-numeric: tabular-nums; font-size: 11px; color: var(--rf-sub); }
+.rf-details span { flex: 1; overflow-wrap: anywhere; }
+.rf-details .rf-follow { color: var(--rf-blue); }
+.rf-details p, .rf-map p { font-size: 12px; padding: 10px 16px; color: var(--rf-sub); line-height: 1.65; }
+.rf-details p svg { display: inline; }
+@media (max-height: 770px) {
+    .rf-map { padding: 13px 0; }
+    .rf-wire { height: 32px; }
+    .rf-node { min-height: 60px; }
+}
+.rf-pulse { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+    .rf-pulse {
+        display: block; position: absolute; inset: 0; pointer-events: none;
+        opacity: 0; animation: rf-start 2.4s linear infinite;
+    }
+    .rf-pulse::after {
+        content: ''; position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%);
+        width: 12px; height: 12px; border-radius: 50%; background: var(--rf-blue);
+        border: 2px solid var(--rf-card); box-shadow: 0 0 0 4px var(--rf-hi);
+    }
+    .rf-pulse[data-phase="approval"] { animation-name: rf-approval; }
+    .rf-pulse[data-phase="end"] { animation-name: rf-end; }
+    .rf-pulse[data-phase="direct"] { animation-name: rf-direct; }
+}
+@keyframes rf-start {
+    0% { transform: translateY(0); opacity: 0; }
+    3%, 40% { opacity: 1; }
+    44%, 100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes rf-approval {
+    0%, 44% { transform: translateY(0); opacity: 0; }
+    47%, 62% { opacity: 1; }
+    65%, 100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes rf-end {
+    0%, 65% { transform: translateY(0); opacity: 0; }
+    68%, 96% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes rf-direct {
+    0%, 44% { transform: translateY(0); opacity: 0; }
+    47%, 96% { opacity: 1; }
+    100% { transform: translateY(100%); opacity: 0; }
+}
+
+/* Parallel calls share one agent stem. Each branch owns its status and animation. */
+@media (min-width: 800px) {
+    .runtime-flow:has(.rf-parallel) { width: min(95vw, 1080px); }
+}
+.rf-parallel, .rf-group, .rf-lane {
+    display: flex; flex-direction: column; align-items: center;
+}
+.rf-parallel { width: 100%; gap: 30px; }
+.rf-group { width: 100%; container: group / inline-size; }
+.rf-group + .rf-group { border-top: 1px dashed var(--rf-line); padding-top: 24px; }
+.rf-lanes {
+    position: relative; width: 98%; display: flex; justify-content: center; padding-top: 30px;
+}
+.rf-lanes::before {
+    content: ''; position: absolute; left: calc(50% - 1px); top: 0; height: 30px;
+    width: 2px; background: var(--rf-edge);
+}
+.rf-lane { position: relative; min-width: 0; flex: 1; max-width: 320px; }
+.rf-lane::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--rf-edge);
+}
+.rf-lane:first-child::before { left: 50%; }
+.rf-lane:last-child::before { right: 50%; }
+.rf-lane .rf-wire { height: 38px; }
+.rf-lane .rf-tool { gap: 7px; padding: 10px; max-width: 95%; }
+.rf-lane .rf-result { min-height: 42px; gap: 6px; padding: 7px 11px; flex-wrap: wrap; justify-content: center; }
+.rf-lane .rf-result i { background: none; width: 18px; height: 18px; }
+.rf-lane .rf-result i svg { width: 16px; height: 16px; }
+.rf-lane .rf-result b { font-size: 13px; margin: 0; overflow-wrap: anywhere; }
+.rf-lane[data-state="completed"] .rf-result :is(i, b) { color: var(--rf-green); }
+.rf-overflow {
+    display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 500; color: var(--rf-blue);
+    border-radius: 22px; background: var(--rf-hi); padding: 0 16px; min-height: 42px;
+}
+.rf-overflow[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+/* Expanded desktop rows connect via a common left rail, not via other results. */
+@container group (min-width: 741px) {
+    .rf-lane { container: branch / inline-size; }
+    .rf-group:has(.rf-lanes + .rf-lanes) .rf-lanes { width: 94%; }
+    .rf-lanes + .rf-lanes::before { display: none; }
+    .rf-lanes:not(:last-child)::after, .rf-lanes + .rf-lanes::after {
+        content: ''; position: absolute; left: 0; width: 50%; top: 30px; bottom: -30px;
+        border: solid var(--rf-edge); border-width: 2px 0 0 2px; pointer-events: none;
+    }
+    .rf-lanes + .rf-lanes:last-child::after { border-left: 0; bottom: auto; }
+}
+
+/* On a phone put status inside the branch card. */
+@container group (max-width: 740px) {
+    .rf-group > .rf-node { align-self: flex-start; margin-left: 4%; }
+    .rf-lanes { width: 92%; flex-direction: column; padding: 0 0 0 52px; }
+    .rf-lanes::before { display: none; }
+    .rf-lane {
+        margin-top: 14px; flex: none; max-width: none; flex-direction: row; flex-wrap: wrap;
+        border-radius: 15px; background: var(--rf-card); box-shadow: 0 1px 5px #2138630a;
+        border: 1px solid var(--rf-line); padding: 0 10px 10px; gap: 0 9px;
+    }
+    .rf-lane[data-state="running"] { border-color: color-mix(in srgb, var(--rf-edge) 55%, var(--rf-line)); }
+    .rf-lanes .rf-lane::before { left: -35px; width: 2px; height: auto; top: -16px; bottom: -1px; right: auto; }
+    .rf-lanes:last-child .rf-lane:last-child::before { bottom: auto; height: 48px; }
+    .rf-lane .rf-wire { display: none; }
+    .rf-lane .rf-wire:first-child {
+        display: block; position: absolute; top: 30px; left: -34px; height: 2px; width: 32px;
+    }
+    .rf-lane .rf-wire::after { left: auto; right: 0; bottom: -2.5px; transform: rotate(-45deg); }
+    .rf-lane .rf-pulse { animation-name: rf-across; }
+    .rf-lane .rf-pulse::after { top: 50%; left: 0; }
+    .rf-lane .rf-node {
+        background: none; box-shadow: none; border: 0; padding: 0; max-width: 100%; border-radius: 6px;
+    }
+    .rf-lane .rf-tool { width: 100%; min-height: 60px; padding: 10px 0 6px; }
+    .rf-lane .rf-tool > svg { margin-left: auto; }
+    .rf-lane .rf-tool i { width: 30px; height: 30px; }
+    .rf-lane .rf-tool i svg { width: 18px; height: 18px; }
+    .rf-lane .rf-tool b { font-size: 14px; }
+    .rf-lane .rf-result, .rf-lane .rf-gate { min-height: 22px; gap: 4px; }
+    .rf-lane .rf-result b { font-size: 12px; }
+    .rf-lane .rf-gate:not(button) { border: 0; padding: 0; }
+    .rf-lane .rf-credential { min-height: 42px; }
+    .rf-lane .rf-tool + .rf-wire + :is(.rf-gate, .rf-result) { margin-left: 37px; }
+    .rf-lane .rf-result[data-busy="true"] { color: var(--rf-blue); }
+}
+@keyframes rf-across {
+    0% { transform: translateX(0); opacity: 0; }
+    8%, 79% { opacity: 1; }
+    90%, 100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Free the full card width for action names in narrow desktop lanes. */
+@container branch (width < 245px) {
+    .rf-lane .rf-tool {
+        flex-direction: column; width: 94%; min-height: 116px; gap: 4px; text-align: center; padding: 8px;
+    }
+    .rf-lane .rf-tool > svg { position: absolute; right: 9px; top: 9px; }
+    .rf-lane .rf-tool i { width: 30px; height: 30px; }
+    .rf-lane .rf-tool b { font-size: 14px; }
+    .rf-lane .rf-result { min-width: 0; padding: 6px 8px; gap: 3px; }
+}

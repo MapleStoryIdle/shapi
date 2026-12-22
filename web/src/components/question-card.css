@@ -1,0 +1,48 @@
+.question-card {
+    position: relative;
+    min-width: 0;
+    padding: 12px 14px 7px 17px;
+    border-radius: 14px;
+    color: var(--app-fg);
+    background: color-mix(in srgb, var(--app-link) 5%, transparent);
+    --question-choice-bg: color-mix(in srgb, var(--app-link) 11%, transparent);
+}
+
+:is([data-theme="dark"], [data-theme="oled"]) .question-card {
+    background: color-mix(in srgb, var(--app-link) 9%, transparent);
+    --question-choice-bg: color-mix(in srgb, var(--app-link) 15%, transparent);
+}
+
+.question-card::before {
+    content: "";
+    position: absolute;
+    inset: 12px auto 12px 0;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--app-link);
+    pointer-events: none;
+}
+
+.question-card-prompt {
+    font-size: 15px;
+    font-weight: 550;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+}
+
+.question-card-prompt .aui-md,
+.question-card-prompt .aui-md-p {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Inline tool parts already have 4px bottom padding. Separate messages have their own gap. */
+.happy-assistant-message > :not(:last-child) :is(.question-card, .question-receipt) {
+    margin-bottom: 12px;
+}
+
+@media (max-width: 639px) {
+    .question-card {
+        padding-inline: 15px 10px;
+    }
+}
