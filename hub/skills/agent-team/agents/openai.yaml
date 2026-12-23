@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent Team"
+  short_description: "Risk-based review, testing and acceptance in chat"
+  default_prompt: "Use $agent-team to choose solo work or propose a team, verify the result within resource limits, and report remaining risks. Ask before spawning agents unless already authorized."
+policy:
+  allow_implicit_invocation: true
