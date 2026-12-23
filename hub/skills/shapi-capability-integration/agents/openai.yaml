@@ -1,0 +1,6 @@
+interface:
+  display_name: "SHAPI 外部能力接入"
+  short_description: "选择 CLI、API、MCP 或 Skill 入口，配置发现并验证权限与调用"
+  default_prompt: "使用 $shapi-capability-integration 帮我检查目标工具是否已接入 SHAPI，优先复用现有配置，验证发现与调用并报告未验证项。"
+policy:
+  allow_implicit_invocation: true

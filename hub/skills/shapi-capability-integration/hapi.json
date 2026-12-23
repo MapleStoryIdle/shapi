@@ -1,0 +1,10 @@
+{
+    "id": "shapi-capability-integration",
+    "name": "SHAPI Capability Integration",
+    "description": "Connect an external CLI, API, MCP server or Skill to SHAPI, troubleshoot discovery and verify the integration.",
+    "descriptions": {
+        "zh-CN": "接入外部 CLI、API、MCP 或 Skill，更新新增能力，排查 Agent 找不到工具、执行环境差异，并验证接入效果。"
+    },
+    "version": "1.1.0",
+    "minimumRunnerVersion": "1.1.214"
+}
